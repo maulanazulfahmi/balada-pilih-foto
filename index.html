@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BALADA SELECT — Private Client Gallery &amp; Photo Selection</title>
+  <meta name="description" content="Platform seleksi foto privat, manajemen proyek, dan pengiriman hasil akhir untuk klien Balada Media." />
+  <meta property="og:title" content="BALADA SELECT — Galeri Privat Klien" />
+  <meta property="og:description" content="Pilih foto favorit Anda langsung dari galeri privat Balada Media." />
+  <meta property="og:type" content="website" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            bgPrimary: '#0C111B',
+            bgSecondary: '#151D2B',
+            surface: '#1C2738',
+            accent: '#7699C7',
+            highlight: '#DCE6F4',
+            success: '#36B37E',
+            warning: '#E9AD52',
+            danger: '#E05D5D',
+            textMain: '#F5F7FA',
+            textMuted: '#A0ACBC',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #0C111B; color: #F5F7FA; }
+    .glass {
+      background: rgba(21, 29, 43, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(118, 153, 199, 0.14);
+    }
+    .hero-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(118, 153, 199, 0.18) 0%, rgba(12, 17, 27, 0) 65%);
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0C111B; }
+    ::-webkit-scrollbar-thumb { background: #1C2738; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #7699C7; }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-accent/30 selection:text-highlight">
+
+  <!-- ==================== VIEW 1: LANDING PAGE ==================== -->
+  <div id="view-landing" class="flex-1 flex flex-col">
+    <header class="sticky top-0 z-40 glass border-b border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-surface border border-accent/30 flex items-center justify-center text-accent">
+            <i data-lucide="aperture" class="w-5 h-5"></i>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-sm font-semibold tracking-[0.14em]">BALADA SELECT</span>
+            <span class="block text-[10px] tracking-[0.2em] text-textMuted uppercase">Balada Media</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button onclick="openModal('clientModal')" class="px-3.5 py-2 rounded-lg bg-surface border border-white/10 text-xs font-medium text-textMain hover:border-accent/50 transition-colors">
+            Akses Klien
+          </button>
+          <button onclick="openModal('loginModal')" class="px-4 py-2 rounded-lg bg-accent text-bgPrimary text-xs font-semibold hover:bg-highlight transition-colors">
+            Login Tim
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 hero-glow">
+      <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-20 pb-24 text-center space-y-6">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface/80 border border-accent/25 text-[11px] font-medium text-highlight">
+          <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+          Private Client Gallery &amp; Photo Selection Platform
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-textMain leading-tight">
+          Pilih Foto Favorit Anda<br class="hidden sm:block" />
+          <span class="text-accent">Lebih Cepat, Rapi &amp; Privat</span>
+        </h1>
+        <p class="text-sm sm:text-base text-textMuted max-w-2xl mx-auto leading-relaxed">
+          Platform seleksi foto resmi <strong>Balada Media</strong>. Cukup buka tautan privat dari WhatsApp, klik langsung foto dari Google Drive, dan kirim pilihan final ke tim editor tanpa perlu login.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
+          <button onclick="openModal('clientModal')" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-accent text-bgPrimary text-sm font-semibold hover:bg-highlight transition-colors flex items-center justify-center gap-2">
+            <i data-lucide="images" class="w-4 h-4"></i>
+            Buka Galeri Klien
+          </button>
+          <button onclick="openModal('loginModal')" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-surface border border-white/15 text-sm font-medium text-textMain hover:border-accent/50 transition-colors flex items-center justify-center gap-2">
+            <i data-lucide="shield" class="w-4 h-4 text-accent"></i>
+            Masuk Dashboard Admin / Editor
+          </button>
+        </div>
+      </section>
+
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-20 grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="glass rounded-2xl p-6 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-accent/15 text-accent flex items-center justify-center">
+            <i data-lucide="hard-drive" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-semibold">Terhubung ke Google Drive</h3>
+          <p class="text-xs text-textMuted leading-relaxed">Foto langsung dimuat dari folder Google Drive mana pun dan tampil sebagai grid interaktif yang bisa langsung diklik klien.</p>
+        </div>
+        <div class="glass rounded-2xl p-6 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-success/15 text-success flex items-center justify-center">
+            <i data-lucide="lock" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-semibold">Kuota Otomatis &amp; Terkunci</h3>
+          <p class="text-xs text-textMuted leading-relaxed">Sistem menjaga batas kuota pilihan klien dan mengunci galeri otomatis begitu tombol Kirim Seleksi Final ditekan.</p>
+        </div>
+        <div class="glass rounded-2xl p-6 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-warning/15 text-warning flex items-center justify-center">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-base font-semibold">Kirim Link WhatsApp 1 Klik</h3>
+          <p class="text-xs text-textMuted leading-relaxed">Tautan unik yang dikirim lewat WhatsApp langsung mengarahkan klien masuk ke galeri foto mereka tanpa error.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/5 py-6 text-center text-xs text-textMuted">
+      &copy; 2026 Balada Media — BALADA SELECT. Butuh bantuan?
+      <button onclick="openAdminWhatsAppGeneral()" class="text-accent hover:underline ml-1">Hubungi Admin WA (0853-7386-3898)</button>
+    </footer>
+  </div>
+
+  <!-- ==================== VIEW 2: DASHBOARD ADMIN & EDITOR ==================== -->
+  <div id="view-dashboard" class="hidden flex-1 flex flex-col">
+    <header class="sticky top-0 z-40 glass border-b border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="switchView('landing')" class="w-9 h-9 rounded-lg bg-surface border border-accent/30 flex items-center justify-center text-accent hover:border-accent shrink-0" title="Kembali ke Beranda">
+            <i data-lucide="aperture" class="w-5 h-5"></i>
+          </button>
+          <div class="min-w-0">
+            <span class="block text-sm font-semibold tracking-[0.12em] truncate">BALADA SELECT</span>
+            <span id="dashRoleLabel" class="block text-[10px] tracking-[0.16em] text-accent uppercase">Super Admin</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="flex items-center bg-bgPrimary p-1 rounded-lg border border-white/10 text-xs">
+            <button id="btnModeAdmin" onclick="setDashMode('admin')" class="px-2.5 py-1 rounded font-medium bg-surface text-highlight">Admin</button>
+            <button id="btnModeEditor" onclick="setDashMode('editor')" class="px-2.5 py-1 rounded font-medium text-textMuted hover:text-textMain">Editor</button>
+          </div>
+          <button id="btnNewProject" onclick="openModal('newProjectModal')" class="px-3.5 py-2 rounded-lg bg-accent text-bgPrimary text-xs font-semibold hover:bg-highlight flex items-center gap-1.5">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Proyek Baru</span>
+          </button>
+          <button onclick="switchView('landing')" class="p-2 rounded-lg bg-surface border border-white/10 text-textMuted hover:text-textMain" title="Keluar">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+      <!-- Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass rounded-xl p-4">
+          <p class="text-xs text-textMuted">Total Proyek</p>
+          <p id="statTotal" class="text-2xl font-semibold mt-1">0</p>
+        </div>
+        <div class="glass rounded-xl p-4">
+          <p class="text-xs text-textMuted">Seleksi Berjalan</p>
+          <p id="statSelection" class="text-2xl font-semibold text-warning mt-1">0</p>
+        </div>
+        <div class="glass rounded-xl p-4">
+          <p class="text-xs text-textMuted">Siap Diedit</p>
+          <p id="statEditing" class="text-2xl font-semibold text-accent mt-1">0</p>
+        </div>
+        <div class="glass rounded-xl p-4">
+          <p class="text-xs text-textMuted">Selesai / Delivered</p>
+          <p id="statDelivered" class="text-2xl font-semibold text-success mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- Projects Table -->
+      <div class="glass rounded-2xl overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 id="tableHeading" class="text-base font-semibold">Daftar Proyek Klien</h2>
+            <p class="text-xs text-textMuted">Semua perubahan tersimpan otomatis di browser Anda (<code class="text-highlight">localStorage</code>).</p>
+          </div>
+          <button onclick="openModal('apiKeyModal')" class="px-3.5 py-2 rounded-lg bg-surface border border-accent/30 text-xs font-medium text-highlight hover:border-accent flex items-center gap-2 shrink-0">
+            <i data-lucide="key" class="w-3.5 h-3.5 text-accent"></i>
+            <span id="apiKeyBtnLabel">Google Drive API Key: Aktif</span>
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-bgSecondary/80 text-textMuted uppercase tracking-wider text-[10px]">
+              <tr>
+                <th class="px-5 py-3.5 font-medium">Proyek</th>
+                <th class="px-5 py-3.5 font-medium">Klien</th>
+                <th class="px-5 py-3.5 font-medium">Kuota</th>
+                <th class="px-5 py-3.5 font-medium">Status</th>
+                <th class="px-5 py-3.5 font-medium text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="dashboardTableBody" class="divide-y divide-white/5"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== VIEW 3: PORTAL GALERI KLIEN (1 TAB BERSIH) ==================== -->
+  <div id="view-client" class="hidden flex-1 flex flex-col">
+    <header class="sticky top-0 z-40 glass border-b border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="switchView('landing')" class="w-9 h-9 rounded-lg bg-surface border border-accent/30 flex items-center justify-center text-accent hover:border-accent shrink-0" title="Beranda">
+            <i data-lucide="aperture" class="w-5 h-5"></i>
+          </button>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-semibold tracking-[0.12em] truncate">BALADA SELECT</span>
+              <span id="clientProjectCode" class="px-2 py-0.5 text-[10px] font-mono rounded bg-surface border border-accent/30 text-highlight shrink-0">BM-2026-001</span>
+            </div>
+            <p id="clientProjectMeta" class="text-[11px] text-textMuted truncate"></p>
+          </div>
+        </div>
+        <span id="clientStatusPill" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-accent/15 text-highlight border border-accent/30 shrink-0">
+          Seleksi Berjalan
+        </span>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-32 space-y-6">
+      <!-- Info & Progress Card -->
+      <div class="glass rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs text-accent font-medium mb-1">Galeri Foto Privat</p>
+          <h1 id="clientProjectTitle" class="text-xl sm:text-2xl font-semibold text-textMain">Wedding Rina &amp; Dimas</h1>
+        </div>
+        <div class="flex items-center gap-4 bg-bgPrimary/70 border border-white/10 rounded-xl px-4 py-3 shrink-0">
+          <div>
+            <p class="text-[10px] uppercase tracking-wider text-textMuted">Dipilih</p>
+            <p class="text-lg font-semibold text-accent">
+              <span id="clientSelectedCount">0</span>
+              <span class="text-xs font-normal text-textMuted">/ <span id="clientLimitCount">4</span></span>
+            </p>
+          </div>
+          <div class="w-28 sm:w-36 h-2 bg-surface rounded-full overflow-hidden">
+            <div id="clientProgressBar" class="h-full bg-accent transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Drive Live Interactive Gallery -->
+      <div id="drivePreviewSection" class="hidden glass rounded-2xl p-5 space-y-4 border border-accent/25">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-semibold text-textMain flex items-center gap-2">
+              <i data-lucide="hard-drive" class="w-4 h-4 text-accent"></i>
+              Galeri Foto Google Drive (Klik Foto untuk Memilih)
+            </h3>
+            <p id="driveStatusHint" class="text-[11px] text-textMuted mt-0.5">Klik langsung foto di bawah ini untuk memilih atau membatalkan pilihan.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="copyActiveDriveLink()" class="px-3 py-1.5 rounded-lg bg-surface border border-white/15 text-xs text-textMain hover:border-accent">Salin Link</button>
+            <a id="openDriveFullLink" href="#" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-accent text-bgPrimary text-xs font-semibold hover:bg-highlight">Buka Folder Drive</a>
+          </div>
+        </div>
+
+        <!-- Mode API Key Aktif: Grid Foto Asli yang Bisa Langsung Diklik -->
+        <div id="driveInteractiveGrid" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
+
+        <!-- Mode Fallback (Jika API Key diblokir/folder privat): Iframe Pratinjau Drive -->
+        <div id="driveFallbackFrameWrap" class="hidden w-full h-[560px] rounded-xl overflow-hidden bg-white border border-white/10">
+          <iframe id="drivePreviewIframe" src="" class="w-full h-full border-0" loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <!-- Photo Grid (Hanya tampil jika proyek belum punya link Google Drive) -->
+      <div id="demoGridSection" class="space-y-4">
+        <h3 class="text-sm font-semibold text-textMain">Daftar Foto untuk Dipilih</h3>
+        <div id="clientPhotoGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
+      </div>
+    </main>
+
+    <!-- Sticky Bottom Bar -->
+    <div class="fixed bottom-0 left-0 right-0 z-40 glass border-t border-accent/25 px-4 sm:px-6 py-3.5">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+        <p class="text-xs sm:text-sm font-medium text-textMain">
+          <span id="barSelectedText" class="text-accent font-semibold">0 / 4</span> foto dipilih
+        </p>
+        <button id="clientSubmitBtn" onclick="submitClientSelection()" class="px-5 py-2.5 rounded-lg bg-success text-bgPrimary text-xs font-semibold hover:opacity-90 flex items-center gap-2">
+          Kirim Seleksi Final
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LOGIN ADMIN/EDITOR ==================== -->
+  <div id="loginModal" class="hidden fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass w-full max-w-sm rounded-2xl p-6 border border-accent/25 relative">
+      <button onclick="closeModal('loginModal')" class="absolute top-4 right-4 text-textMuted hover:text-textMain"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <h3 class="text-lg font-semibold mb-1">Login Tim Balada Media</h3>
+      <p class="text-xs text-textMuted mb-5">Masuk ke Dashboard Admin &amp; Editor.</p>
+      <form onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs text-textMuted mb-1">Email</label>
+          <input id="loginEmail" type="email" value="maulanazulfahmi026@gmail.com" required class="w-full px-3.5 py-2.5 rounded-lg bg-bgPrimary border border-white/15 text-sm text-textMain focus:outline-none focus:border-accent" />
+        </div>
+        <div>
+          <label class="block text-xs text-textMuted mb-1">Kata Sandi</label>
+          <input type="password" value="••••••••" required class="w-full px-3.5 py-2.5 rounded-lg bg-bgPrimary border border-white/15 text-sm text-textMain focus:outline-none focus:border-accent" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-accent text-bgPrimary text-sm font-semibold hover:bg-highlight">Masuk ke Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: AKSES KLIEN ==================== -->
+  <div id="clientModal" class="hidden fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass w-full max-w-sm rounded-2xl p-6 border border-accent/25 relative">
+      <button onclick="closeModal('clientModal')" class="absolute top-4 right-4 text-textMuted hover:text-textMain"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <h3 class="text-lg font-semibold mb-1">Akses Galeri Klien</h3>
+      <p class="text-xs text-textMuted mb-5">Masukkan token proyek dari WhatsApp admin (contoh: <code class="text-highlight">rina-dimas-001</code>).</p>
+      <form onsubmit="handleClientToken(event)" class="space-y-4">
+        <input id="clientTokenInput" type="text" placeholder="Contoh: rina-dimas-001" required class="w-full px-3.5 py-2.5 rounded-lg bg-bgPrimary border border-white/15 text-sm font-mono text-textMain focus:outline-none focus:border-accent" />
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-accent text-bgPrimary text-sm font-semibold hover:bg-highlight">Buka Galeri Privat</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PROYEK BARU ==================== -->
+  <div id="newProjectModal" class="hidden fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass w-full max-w-lg rounded-2xl p-6 border border-accent/25 relative">
+      <button onclick="closeModal('newProjectModal')" class="absolute top-4 right-4 text-textMuted hover:text-textMain"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <h3 class="text-lg font-semibold mb-1">Buat Proyek Baru</h3>
+      <p class="text-xs text-textMuted mb-5">Tempel link folder Google Drive dari akun mana pun (set akses ke "Siapa saja yang memiliki link → Pelihat").</p>
+      <form onsubmit="handleCreateProject(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs text-textMuted mb-1">Nama Klien</label>
+            <input id="npClient" type="text" required placeholder="Nadia & Rizky" class="w-full px-3.5 py-2 rounded-lg bg-bgPrimary border border-white/15 text-sm text-textMain focus:outline-none focus:border-accent" />
+          </div>
+          <div>
+            <label class="block text-xs text-textMuted mb-1">No. WA Klien</label>
+            <input id="npPhone" type="text" placeholder="081234567890" class="w-full px-3.5 py-2 rounded-lg bg-bgPrimary border border-white/15 text-sm text-textMain focus:outline-none focus:border-accent" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs text-textMuted mb-1">Judul Sesi</label>
+            <input id="npTitle" type="text" required placeholder="Wedding Reception" class="w-full px-3.5 py-2 rounded-lg bg-bgPrimary border border-white/15 text-sm text-textMain focus:outline-none focus:border-accent" />
+          </div>
+          <div>
+            <label class="block text-xs text-textMuted mb-1">Kuota Maksimal Foto</label>
+            <input id="npLimit" type="number" min="1" value="15" required class="w-full px-3.5 py-2 rounded-lg bg-bgPrimary border border-white/15 text-sm text-textMain focus:outline-none focus:border-accent" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-textMuted mb-1">Link Folder Google Drive (Opsional)</label>
+          <input id="npDrive" type="text" placeholder="https://drive.google.com/drive/folders/..." class="w-full px-3.5 py-2 rounded-lg bg-bgPrimary border border-white/15 text-sm text-textMain focus:outline-none focus:border-accent" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('newProjectModal')" class="px-4 py-2 rounded-lg bg-surface text-xs text-textMain">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-accent text-bgPrimary text-xs font-semibold hover:bg-highlight">Simpan Proyek</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: GOOGLE DRIVE API KEY ==================== -->
+  <div id="apiKeyModal" class="hidden fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass w-full max-w-md rounded-2xl p-6 border border-accent/25 relative">
+      <button onclick="closeModal('apiKeyModal')" class="absolute top-4 right-4 text-textMuted hover:text-textMain"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <h3 class="text-lg font-semibold mb-1">Google Drive API Key</h3>
+      <p class="text-xs text-textMuted mb-4 leading-relaxed">
+        API Key sudah terpasang otomatis. Semua foto di folder Drive akan tampil sebagai <strong>grid yang bisa langsung diklik klien</strong> tanpa perlu mengetik nama file. Key ini juga otomatis ikut terkirim di link WhatsApp klien.
+      </p>
+      <form onsubmit="handleSaveApiKey(event)" class="space-y-4">
+        <input id="apiKeyInput" type="text" placeholder="AIzaSy..." class="w-full px-4 py-2.5 rounded-lg bg-bgPrimary border border-white/15 text-sm font-mono text-textMain focus:outline-none focus:border-accent" />
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal('apiKeyModal')" class="px-4 py-2 rounded-lg bg-surface text-xs text-textMain">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-accent text-bgPrimary text-xs font-semibold hover:bg-highlight">Simpan API Key</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-[120] glass border border-accent/35 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 max-w-sm">
+    <i id="toastIcon" data-lucide="info" class="w-4 h-4 text-accent shrink-0"></i>
+    <p id="toastMessage" class="text-xs text-textMain"></p>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'balada_select_projects_v2';
+    const API_KEY_STORAGE = 'balada_select_gdrive_api_key';
+    const DEFAULT_PHOTOS = [
+      { id: 'BM_0401.CR3', title: 'Opening Wide' },
+      { id: 'BM_0408.CR3', title: 'Bride Portrait' },
+      { id: 'BM_0415.CR3', title: 'Ring Exchange' },
+      { id: 'BM_0422.CR3', title: 'Golden Hour' },
+      { id: 'BM_0430.CR3', title: 'Family Stage' },
+      { id: 'BM_0439.CR3', title: 'First Dance' },
+      { id: 'BM_0445.CR3', title: 'Veil Motion' },
+      { id: 'BM_0452.CR3', title: 'Final Toast' },
+    ];
+
+    let projects = loadProjects();
+    let gdriveApiKey = localStorage.getItem(API_KEY_STORAGE) || 'AIzaSyAr_PVlVa3QjC5yYYkjDkLXdxbGrEa5L7Y';
+    let driveFilesCache = {};
+    let dashMode = 'admin';
+    let activeClientProject = projects[0];
+
+    function loadProjects() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return [
+        {
+          id: 'BM-2026-001',
+          token: 'rina-dimas-001',
+          title: 'Wedding Rina & Dimas',
+          client: 'Rina & Dimas',
+          phone: '085373863898',
+          limit: 4,
+          selectedIds: ['BM_0401.CR3'],
+          status: 'SELECTION IN PROGRESS',
+          driveFolderId: ''
+        }
+      ];
+    }
+
+    function saveProjects() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+    }
+
+    function extractDriveFolderId(input) {
+      if (!input) return '';
+      const trimmed = input.trim();
+      const folderMatch = trimmed.match(/\/folders\/([a-zA-Z0-9_-]+)/);
+      if (folderMatch) return folderMatch[1];
+      const idParamMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (idParamMatch) return idParamMatch[1];
+      if (/^[a-zA-Z0-9_-]{10,}$/.test(trimmed)) return trimmed;
+      return '';
+    }
+
+    function switchView(view) {
+      document.getElementById('view-landing').classList.toggle('hidden', view !== 'landing');
+      document.getElementById('view-dashboard').classList.toggle('hidden', view !== 'dashboard');
+      document.getElementById('view-client').classList.toggle('hidden', view !== 'client');
+      if (view === 'dashboard') renderDashboard();
+      if (view === 'client') renderClientPortal();
+      lucide.createIcons();
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      closeModal('loginModal');
+      switchView('dashboard');
+      showToast('Berhasil masuk ke Dashboard Balada Media.', 'success');
+    }
+
+    function handleClientToken(e) {
+      e.preventDefault();
+      const token = document.getElementById('clientTokenInput').value.trim().toLowerCase();
+      const found = projects.find(p => p.token.trim().toLowerCase() === token);
+      if (!found) {
+        showToast('Token proyek tidak ditemukan. Pastikan token sesuai link WhatsApp.', 'warning');
+        return;
+      }
+      activeClientProject = found;
+      closeModal('clientModal');
+      switchView('client');
+    }
+
+    function handleSaveApiKey(e) {
+      e.preventDefault();
+      gdriveApiKey = document.getElementById('apiKeyInput').value.trim();
+      localStorage.setItem(API_KEY_STORAGE, gdriveApiKey);
+      closeModal('apiKeyModal');
+      renderDashboard();
+      showToast(gdriveApiKey ? 'Google Drive API Key tersimpan! Foto Drive siap diklik langsung.' : 'API Key dihapus.', 'success');
+    }
+
+    function generateClientShareUrl(p) {
+      const payload = btoa(unescape(encodeURIComponent(JSON.stringify({
+        id: p.id, token: p.token, title: p.title, client: p.client, limit: p.limit, driveFolderId: p.driveFolderId || '', apiKey: gdriveApiKey || ''
+      }))));
+      return `${window.location.origin}${window.location.pathname}?token=${encodeURIComponent(p.token)}&p=${encodeURIComponent(payload)}#client`;
+    }
+
+    function openAdminWhatsAppGeneral() {
+      const text = encodeURIComponent('Halo Admin Balada Media, saya butuh bantuan terkait galeri foto saya.');
+      window.open(`https://wa.me/6285373863898?text=${text}`, '_blank', 'noopener');
+    }
+
+    function openProjectWhatsApp(id) {
+      const p = projects.find(x => x.id === id);
+      if (!p) return;
+      const link = generateClientShareUrl(p);
+      const phone = (p.phone || '6285373863898').replace(/\D/g, '');
+      const waPhone = phone.startsWith('0') ? '62' + phone.slice(1) : phone;
+      const text = encodeURIComponent(
+        `Halo Kak ${p.client}, galeri foto sesi *${p.title}* (${p.id}) sudah siap!\n\nSilakan langsung buka galeri privat Anda melalui link berikut untuk memilih maksimal *${p.limit} foto*:\n${link}\n\nToken Proyek: ${p.token}`
+      );
+      window.open(`https://wa.me/${waPhone}?text=${text}`, '_blank', 'noopener');
+    }
+
+    function copyTextToClipboard(text, successMsg = 'Link berhasil disalin!') {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'absolute';
+      temp.style.left = '-9999px';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (err) {
+        showToast('Gagal menyalin otomatis, silakan salin manual.', 'warning');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function copyActiveDriveLink() {
+      const p = activeClientProject;
+      if (!p || !p.driveFolderId) return;
+      copyTextToClipboard(`https://drive.google.com/drive/folders/${p.driveFolderId}`, 'Link folder Google Drive disalin!');
+    }
+
+    function setDashMode(mode) {
+      dashMode = mode;
+      renderDashboard();
+    }
+
+    function statusBadge(status) {
+      const map = {
+        'SELECTION IN PROGRESS': 'bg-warning/15 text-warning border-warning/30',
+        'READY FOR EDITING': 'bg-accent/15 text-highlight border-accent/30',
+        'DELIVERED': 'bg-success/15 text-success border-success/30',
+      };
+      return `<span class="inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-medium border ${map[status] || 'bg-surface text-textMuted border-white/10'}">${status}</span>`;
+    }
+
+    function renderDashboard() {
+      const isAdmin = dashMode === 'admin';
+      document.getElementById('dashRoleLabel').textContent = isAdmin ? 'Super Admin' : 'Editor Workspace';
+      document.getElementById('btnModeAdmin').className = isAdmin ? 'px-2.5 py-1 rounded font-medium bg-surface text-highlight' : 'px-2.5 py-1 rounded font-medium text-textMuted hover:text-textMain';
+      document.getElementById('btnModeEditor').className = !isAdmin ? 'px-2.5 py-1 rounded font-medium bg-surface text-highlight' : 'px-2.5 py-1 rounded font-medium text-textMuted hover:text-textMain';
+      document.getElementById('btnNewProject').classList.toggle('hidden', !isAdmin);
+
+      const apiKeyLabel = document.getElementById('apiKeyBtnLabel');
+      if (apiKeyLabel) apiKeyLabel.textContent = gdriveApiKey ? 'Google Drive API Key: Aktif' : 'Atur Google Drive API Key';
+      const apiKeyInput = document.getElementById('apiKeyInput');
+      if (apiKeyInput) apiKeyInput.value = gdriveApiKey;
+
+      document.getElementById('statTotal').textContent = projects.length;
+      document.getElementById('statSelection').textContent = projects.filter(p => p.status === 'SELECTION IN PROGRESS').length;
+      document.getElementById('statEditing').textContent = projects.filter(p => p.status === 'READY FOR EDITING').length;
+      document.getElementById('statDelivered').textContent = projects.filter(p => p.status === 'DELIVERED').length;
+
+      document.getElementById('dashboardTableBody').innerHTML = projects.map(p => `
+        <tr class="hover:bg-surface/30 transition-colors">
+          <td class="px-5 py-4">
+            <p class="font-medium text-textMain">${p.title}</p>
+            <p class="text-[11px] font-mono text-accent">${p.id} • ${p.token}</p>
+          </td>
+          <td class="px-5 py-4 text-textMuted">${p.client}</td>
+          <td class="px-5 py-4 font-medium">${p.selectedIds.length} / ${p.limit}</td>
+          <td class="px-5 py-4">${statusBadge(p.status)}</td>
+          <td class="px-5 py-4 text-right space-x-1.5 whitespace-nowrap">
+            <button onclick="openProjectAsClient('${p.id}')" class="px-2.5 py-1 rounded bg-surface border border-white/10 text-highlight hover:border-accent">Buka</button>
+            <button onclick="copyTextToClipboard(generateClientShareUrl(projects.find(x=>x.id==='${p.id}')), 'Link galeri klien disalin!')" class="px-2.5 py-1 rounded bg-surface border border-white/10 text-textMain hover:border-accent">Salin Link</button>
+            <button onclick="openProjectWhatsApp('${p.id}')" class="px-2.5 py-1 rounded bg-success text-bgPrimary font-semibold hover:opacity-90">Kirim WA</button>
+            ${p.status === 'READY FOR EDITING' ? `<button onclick="downloadManifest('${p.id}')" class="px-2.5 py-1 rounded bg-accent text-bgPrimary font-semibold">JSON</button>` : ''}
+            ${isAdmin && p.status === 'READY FOR EDITING' ? `<button onclick="approveProject('${p.id}')" class="px-2.5 py-1 rounded bg-success/20 text-success border border-success/30">Approve</button>` : ''}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openProjectAsClient(id) {
+      const p = projects.find(x => x.id === id);
+      if (p) {
+        activeClientProject = p;
+        switchView('client');
+      }
+    }
+
+    function handleCreateProject(e) {
+      e.preventDefault();
+      const client = document.getElementById('npClient').value.trim();
+      const phone = document.getElementById('npPhone').value.trim();
+      const title = document.getElementById('npTitle').value.trim();
+      const limit = parseInt(document.getElementById('npLimit').value, 10) || 15;
+      const driveFolderId = extractDriveFolderId(document.getElementById('npDrive').value);
+      const num = String(projects.length + 1).padStart(3, '0');
+      const id = `BM-2026-${num}`;
+      const token = `${client.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${num}`;
+
+      projects.unshift({ id, token, title, client, phone, limit, selectedIds: [], status: 'SELECTION IN PROGRESS', driveFolderId });
+      saveProjects();
+      closeModal('newProjectModal');
+      renderDashboard();
+      e.target.reset();
+      showToast(`Proyek ${id} berhasil dibuat!`, 'success');
+    }
+
+    function approveProject(id) {
+      const p = projects.find(x => x.id === id);
+      if (p) {
+        p.status = 'DELIVERED';
+        saveProjects();
+        renderDashboard();
+        showToast(`Proyek ${id} disetujui & berstatus DELIVERED.`, 'success');
+      }
+    }
+
+    function downloadManifest(id) {
+      const p = projects.find(x => x.id === id);
+      if (!p) return;
+      const data = { projectId: p.id, title: p.title, client: p.client, driveFolderId: p.driveFolderId, selectedPhotos: p.selectedIds };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `manifest-${p.id}.json`;
+      a.click();
+      showToast(`Manifest ${p.id}.json berhasil diunduh.`, 'success');
+    }
+
+    function toggleClientPhoto(filename) {
+      const p = activeClientProject;
+      if (!p || p.status !== 'SELECTION IN PROGRESS') {
+        showToast('Seleksi sudah dikunci.', 'warning');
+        return;
+      }
+      const idx = p.selectedIds.indexOf(filename);
+      if (idx > -1) {
+        p.selectedIds.splice(idx, 1);
+      } else {
+        if (p.selectedIds.length >= p.limit) {
+          showToast(`Kuota maksimal ${p.limit} foto telah tercapai.`, 'warning');
+          return;
+        }
+        p.selectedIds.push(filename);
+      }
+      saveProjects();
+      renderClientPortal();
+    }
+
+    function submitClientSelection() {
+      const p = activeClientProject;
+      if (!p || p.status !== 'SELECTION IN PROGRESS') return;
+      if (p.selectedIds.length === 0) {
+        showToast('Pilih minimal 1 foto terlebih dahulu.', 'warning');
+        return;
+      }
+      p.status = 'READY FOR EDITING';
+      saveProjects();
+      renderClientPortal();
+      showToast(`Berhasil! ${p.selectedIds.length} foto dikunci & diteruskan ke tim editor.`, 'success');
+    }
+
+    async function loadDriveFolderFiles(folderId) {
+      if (!folderId || !gdriveApiKey) return null;
+      if (driveFilesCache[folderId]) return driveFilesCache[folderId];
+
+      const query = encodeURIComponent(`'${folderId}' in parents and mimeType contains 'image/' and trashed = false`);
+      const fields = encodeURIComponent('files(id,name,thumbnailLink)');
+      const url = `https://www.googleapis.com/drive/v3/files?q=${query}&fields=${fields}&pageSize=200&key=${encodeURIComponent(gdriveApiKey)}`;
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.files) {
+          driveFilesCache[folderId] = data.files;
+          return data.files;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function renderDriveInteractiveGrid(files) {
+      const p = activeClientProject;
+      const grid = document.getElementById('driveInteractiveGrid');
+      if (!files || files.length === 0) {
+        grid.innerHTML = `<div class="col-span-full glass rounded-xl p-6 text-center text-xs text-textMuted">Tidak ada file gambar ditemukan di folder ini. Pastikan folder sudah berisi foto dan aksesnya <strong>Siapa saja yang memiliki link → Pelihat</strong>.</div>`;
+        return;
+      }
+      grid.innerHTML = files.map(file => {
+        const selected = p.selectedIds.includes(file.name);
+        const thumbUrl = file.thumbnailLink ? file.thumbnailLink.replace(/=s\d+/, '=s600') : `https://drive.google.com/thumbnail?id=${file.id}&sz=w600`;
+        const safeName = file.name.replace(/'/g, "\\'");
+        return `
+          <button type="button" onclick="toggleClientPhoto('${safeName}')" class="group relative rounded-xl overflow-hidden border text-left transition-all ${selected ? 'border-accent ring-2 ring-accent/50' : 'border-white/10 hover:border-white/30'}">
+            <div class="aspect-[4/3] bg-surface overflow-hidden">
+              <img src="${thumbUrl}" alt="${file.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+            </div>
+            <div class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full flex items-center justify-center border text-xs shadow-lg transition-all ${selected ? 'bg-accent border-accent text-bgPrimary font-bold' : 'bg-black/50 border-white/40 text-transparent'}">✓</div>
+            <div class="p-2.5 bg-surface/95 flex items-center justify-between gap-2 text-[11px]">
+              <span class="truncate font-mono text-textMain">${file.name}</span>
+              <span class="shrink-0 font-medium ${selected ? 'text-accent' : 'text-textMuted'}">${selected ? 'Dipilih' : 'Pilih'}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderClientPortal() {
+      const p = activeClientProject || projects[0];
+      if (!p) return;
+      const locked = p.status !== 'SELECTION IN PROGRESS';
+      const hasDrive = Boolean(p.driveFolderId);
+
+      document.getElementById('clientProjectTitle').textContent = p.title;
+      document.getElementById('clientProjectCode').textContent = p.id;
+      document.getElementById('clientProjectMeta').textContent = `Klien: ${p.client} • Token: ${p.token}`;
+      document.getElementById('clientSelectedCount').textContent = p.selectedIds.length;
+      document.getElementById('clientLimitCount').textContent = p.limit;
+      document.getElementById('barSelectedText').textContent = `${p.selectedIds.length} / ${p.limit}`;
+      document.getElementById('clientProgressBar').style.width = `${Math.min(100, (p.selectedIds.length / p.limit) * 100)}%`;
+
+      const statusPill = document.getElementById('clientStatusPill');
+      statusPill.textContent = locked ? p.status : 'Seleksi Berjalan';
+      statusPill.className = locked
+        ? 'px-2.5 py-1 rounded-full text-[11px] font-medium bg-success/15 text-success border border-success/30 shrink-0'
+        : 'px-2.5 py-1 rounded-full text-[11px] font-medium bg-accent/15 text-highlight border border-accent/30 shrink-0';
+
+      const submitBtn = document.getElementById('clientSubmitBtn');
+      submitBtn.disabled = locked;
+      submitBtn.className = locked
+        ? 'px-5 py-2.5 rounded-lg bg-surface text-textMuted border border-white/10 text-xs font-semibold cursor-not-allowed flex items-center gap-2'
+        : 'px-5 py-2.5 rounded-lg bg-success text-bgPrimary text-xs font-semibold hover:opacity-90 flex items-center gap-2';
+      submitBtn.innerHTML = locked ? '✓ Seleksi Terkunci' : 'Kirim Seleksi Final';
+
+      const driveSec = document.getElementById('drivePreviewSection');
+      const driveGrid = document.getElementById('driveInteractiveGrid');
+      const driveFrameWrap = document.getElementById('driveFallbackFrameWrap');
+      const driveHint = document.getElementById('driveStatusHint');
+      const demoGridSec = document.getElementById('demoGridSection');
+      const demoGrid = document.getElementById('clientPhotoGrid');
+
+      if (hasDrive) {
+        driveSec.classList.remove('hidden');
+        demoGridSec.classList.add('hidden');
+        document.getElementById('openDriveFullLink').href = `https://drive.google.com/drive/folders/${p.driveFolderId}`;
+
+        if (gdriveApiKey) {
+          driveFrameWrap.classList.add('hidden');
+          document.getElementById('drivePreviewIframe').src = '';
+          driveGrid.classList.remove('hidden');
+          driveHint.textContent = 'Klik langsung foto di bawah ini untuk memilih atau membatalkan pilihan.';
+
+          if (driveFilesCache[p.driveFolderId]) {
+            renderDriveInteractiveGrid(driveFilesCache[p.driveFolderId]);
+          } else {
+            driveGrid.innerHTML = `<div class="col-span-full py-10 text-center text-xs text-textMuted">Memuat foto dari Google Drive...</div>`;
+            loadDriveFolderFiles(p.driveFolderId).then(files => {
+              if (activeClientProject && activeClientProject.driveFolderId === p.driveFolderId) {
+                if (files) {
+                  renderDriveInteractiveGrid(files);
+                } else {
+                  driveGrid.classList.add('hidden');
+                  driveFrameWrap.classList.remove('hidden');
+                  document.getElementById('drivePreviewIframe').src = `https://drive.google.com/embeddedfolderview?id=${p.driveFolderId}#grid`;
+                  driveHint.innerHTML = 'API Key tidak dapat membaca folder ini. Menampilkan pratinjau folder langsung.';
+                }
+              }
+            });
+          }
+        } else {
+          driveGrid.classList.add('hidden');
+          driveFrameWrap.classList.remove('hidden');
+          driveHint.innerHTML = 'Atur <strong>Google Drive API Key</strong> di Dashboard Admin agar semua foto di sini bisa langsung diklik satu per satu.';
+          const iframe = document.getElementById('drivePreviewIframe');
+          const expectedSrc = `https://drive.google.com/embeddedfolderview?id=${p.driveFolderId}#grid`;
+          if (iframe.src !== expectedSrc) iframe.src = expectedSrc;
+        }
+      } else {
+        driveSec.classList.add('hidden');
+        demoGridSec.classList.remove('hidden');
+        document.getElementById('drivePreviewIframe').src = '';
+
+        demoGrid.innerHTML = DEFAULT_PHOTOS.map(photo => {
+          const selected = p.selectedIds.includes(photo.id);
+          return `
+            <button type="button" onclick="toggleClientPhoto('${photo.id}')" class="relative rounded-xl overflow-hidden border text-left transition-all ${selected ? 'border-accent ring-2 ring-accent/40' : 'border-white/10 hover:border-white/25'}">
+              <div class="aspect-[4/3] bg-surface">
+                <img src="https://placehold.co/600x450/151d2b/7699c7?text=${encodeURIComponent(photo.id)}" alt="${photo.title}" class="w-full h-full object-cover" loading="lazy" />
+              </div>
+              <div class="absolute top-2 right-2 w-6 h-6 rounded-full flex items-center justify-center border text-xs ${selected ? 'bg-accent border-accent text-bgPrimary font-bold' : 'bg-black/50 border-white/30 text-transparent'}">✓</div>
+              <div class="p-2.5 bg-surface/95 flex items-center justify-between text-[11px]">
+                <span class="truncate text-textMain font-medium">${photo.title}</span>
+                <span class="font-mono text-textMuted">${photo.id}</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    function resolveInitialRoute() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlToken = (urlParams.get('token') || '').trim();
+      const urlPayload = urlParams.get('p');
+      const urlHash = window.location.hash;
+
+      if (urlPayload) {
+        try {
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(urlPayload))));
+          if (decoded.apiKey) {
+            gdriveApiKey = decoded.apiKey;
+            localStorage.setItem(API_KEY_STORAGE, gdriveApiKey);
+          }
+          const decodedToken = (decoded.token || '').trim().toLowerCase();
+          let existing = projects.find(p => p.token.trim().toLowerCase() === decodedToken);
+          if (!existing) {
+            existing = {
+              id: decoded.id || 'BM-2026-NEW',
+              token: decoded.token || 'klien',
+              title: decoded.title || 'Galeri Proyek',
+              client: decoded.client || 'Klien',
+              phone: '',
+              limit: parseInt(decoded.limit, 10) || 4,
+              selectedIds: [],
+              status: 'SELECTION IN PROGRESS',
+              driveFolderId: decoded.driveFolderId || ''
+            };
+            projects.unshift(existing);
+            saveProjects();
+          }
+          activeClientProject = existing;
+          switchView('client');
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          return;
+        } catch (e) {}
+      }
+
+      if (urlToken) {
+        const found = projects.find(p => p.token.trim().toLowerCase() === urlToken.toLowerCase());
+        if (found) {
+          activeClientProject = found;
+          switchView('client');
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          return;
+        }
+      }
+
+      if (urlHash === '#client' && projects.length > 0) {
+        activeClientProject = projects[0];
+        switchView('client');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg, type = 'info') {
+      const t = document.getElementById('toast');
+      const icon = document.getElementById('toastIcon');
+      document.getElementById('toastMessage').textContent = msg;
+      icon.className = 'w-4 h-4 shrink-0 ' + (
+        type === 'success' ? 'text-success' :
+        type === 'warning' ? 'text-warning' : 'text-accent'
+      );
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    resolveInitialRoute();
+    window.addEventListener('hashchange', resolveInitialRoute);
+    lucide.createIcons();
+  </script>
+</body>
+</html>
